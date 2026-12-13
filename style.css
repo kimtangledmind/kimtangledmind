@@ -1,0 +1,254 @@
+@import url('https://fonts.cdnfonts.com/css/season');
+/* ==========================================================
+   Farben und Layout – hier zentral anpassen
+   ========================================================== */
+:root {
+  --bg: #ffe6c7;          /* Standardhintergrund: helles Orange */
+  --bg-tief: #ffd7a8;     /* etwas dunkler für Flächen */
+  --text: #3b2616;        /* dunkles Braun */
+  --akzent: #1d5c58;      /* Petrol: Links, Hervorhebungen */
+  --akzent-hell: #e3f0ee;
+  --linie: #e8b878;
+  --weiss: #fffaf3;
+
+  --schrift-text: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --schrift-titel: Georgia, "Times New Roman", serif;
+  --schrift-name: 'Season', 'Season', sans-serif;
+  --menuhoehe: 4rem;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-padding-top: var(--menuhoehe);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--schrift-text);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+/* ---------- Menü (bleibt immer sichtbar) ---------- */
+.menue {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  min-height: var(--menuhoehe);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding: 0.5rem clamp(1rem, 4vw, 3rem);
+  background: var(--bg);
+  border-bottom: 2px solid var(--text);
+}
+
+.menue .name {
+  /*font-family: var(--schrift-titel);*/
+  font-family: var(--schrift-name);
+  font-size: 1.35rem;
+  font-weight: bold;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.menue ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menue ul a {
+  display: block;
+  padding: 0.35rem 0;
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+
+.menue ul a:hover { border-bottom-color: var(--linie); }
+
+.menue ul a[aria-current="page"] {
+  font-weight: 600;
+  border-bottom-color: var(--akzent);
+}
+
+a:focus-visible {
+  outline: 3px solid var(--akzent);
+  outline-offset: 3px;
+}
+
+/* ---------- Inhalt ---------- */
+main {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4.5rem) clamp(1rem, 4vw, 3rem) 4rem;
+}
+
+h1, h2, h3 {
+  font-family: var(--schrift-titel);
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  margin: 0 0 1.5rem;
+}
+
+h2 { font-size: 1.6rem; margin: 2.5rem 0 0.75rem; }
+h3 { font-size: 1.25rem; margin: 0 0 0.25rem; }
+
+p { max-width: 38rem; }
+
+a { color: var(--akzent); }
+
+/* ---------- Über mich ---------- */
+.ueber {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
+  gap: 3rem;
+  align-items: start;
+}
+
+.portrait {
+  aspect-ratio: 4 / 5;
+  background: var(--bg-tief);
+  border: 2px solid var(--text);
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  text-align: center;
+  padding: 1rem;
+}
+
+.portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ---------- Galerie ---------- */
+.galerie {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.galerie figure { margin: 0; }
+
+.galerie .bild {
+  aspect-ratio: 4 / 3;
+  background: var(--bg-tief);
+  border: 2px solid var(--text);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.galerie img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.galerie figcaption { font-size: 0.95rem; padding-top: 0.4rem; }
+
+/* ---------- Seminare ---------- */
+.seminare { list-style: none; margin: 2rem 0 0; padding: 0; }
+
+.seminar {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 0.5rem 2rem;
+  padding: 1.5rem 0;
+  border-top: 2px solid var(--text);
+}
+
+.seminar:last-child { border-bottom: 2px solid var(--text); }
+
+.seminar .termin { font-weight: 600; }
+.seminar .ort { font-size: 0.95rem; }
+.seminar p { margin: 0.25rem 0 0; }
+
+/* ---------- Kontakt ---------- */
+.kontakt-liste {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: 0.75rem 1.5rem;
+  margin: 2rem 0;
+}
+
+.kontakt-liste dt { font-weight: 600; }
+.kontakt-liste dd { margin: 0; }
+
+/* ---------- Fuß ---------- */
+footer {
+  border-top: 2px solid var(--text);
+  padding: 1.25rem clamp(1rem, 4vw, 3rem);
+  font-size: 0.9rem;
+}
+
+/* ---------- Schmale Bildschirme ---------- */
+@media (max-width: 40rem) {
+  .ueber { grid-template-columns: 1fr; }
+  .seminar { grid-template-columns: 1fr; }
+  .kontakt-liste { grid-template-columns: 1fr; gap: 0 0; }
+  .kontakt-liste dd { margin-bottom: 0.75rem; }
+}
+
+/* ---------- Fußzeile mit Rechtlichem ---------- */
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+}
+
+footer nav { display: flex; gap: 1.5rem; }
+
+footer a { color: var(--text); }
+footer a[aria-current="page"] { font-weight: 600; }
+
+/* ---------- Rechtstexte ---------- */
+.recht h2 { font-size: 1.3rem; margin: 2rem 0 0.5rem; }
+.recht p { margin: 0 0 1rem; }
+
+/* ---------- Forum und Newsletter ---------- */
+.hinweis {
+  max-width: 38rem;
+  margin: 2rem 0;
+  padding: 1.25rem 1.5rem;
+  background: var(--weiss);
+  border: 2px solid var(--text);
+}
+
+.bild-mitte {
+  display: grid;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+  padding: clamp(2rem, 6vw, 4.5rem) clamp(1rem, 4vw, 3rem) 4rem;
+}
+
+.hinweis p { margin: 0 0 1rem; }
+.hinweis p:last-child { margin-bottom: 0; }
+
+.knopf {
+  display: inline-block;
+  padding: 0.6rem 1.25rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--weiss);
+  background: var(--akzent);
+  border: 2px solid var(--akzent);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.knopf:hover { background: var(--text); border-color: var(--text); }
+.knopf:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+
+#forum-inhalt { max-width: 48rem; }
